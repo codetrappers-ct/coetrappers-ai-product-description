@@ -1,5 +1,5 @@
 {
-  "name": "coetrappers/coetrappers-ai-product-description",
+  "name": "codetrappers/codetrappers-ai-product-description",
   "description": "Starter AI plugin for generating WooCommerce product copy.",
   "type": "wordpress-plugin",
   "license": "GPL-2.0-or-later",
@@ -8,7 +8,7 @@
   },
   "autoload": {
     "psr-4": {
-      "Coetrappers\\\\CoetrappersAiProductDescription\\\\": "includes/"
+      "Codetrappers\\\\CodetrappersAiProductDescription\\\\": "includes/"
     }
   }
 }

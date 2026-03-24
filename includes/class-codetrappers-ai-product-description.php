@@ -1,25 +1,25 @@
 <?php
-namespace Coetrappers\CoetrappersAiProductDescription;
+namespace Codetrappers\CodetrappersAiProductDescription;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-class CoetrappersAiProductDescriptionPlugin {
-	const OPTION_KEY = 'coetrappers-ai-product-description_settings';
+class CodetrappersAiProductDescriptionPlugin {
+	const OPTION_KEY = 'codetrappers-ai-product-description_settings';
 
 	public function boot() {
 		add_action( 'init', array( $this, 'register_post_meta' ) );
 		add_action( 'admin_init', array( $this, 'register_settings' ) );
 		add_action( 'admin_notices', array( $this, 'render_admin_notice' ) );
         add_action( 'admin_menu', array( $this, 'register_ai_page' ) );
-        add_action( 'admin_post_coetrappers_ai_product_description_generate', array( $this, 'handle_generation' ) );
+        add_action( 'admin_post_codetrappers_ai_product_description_generate', array( $this, 'handle_generation' ) );
 	}
 
 	public function register_post_meta() {
 		register_post_meta(
 			'',
-			'_coetrappers-ai-product-description_status',
+			'_codetrappers-ai-product-description_status',
 			array(
 				'show_in_rest'      => true,
 				'single'            => true,
@@ -35,7 +35,7 @@ class CoetrappersAiProductDescriptionPlugin {
 	public function register_settings() {
 		register_setting(
 			'general',
-			'coetrappers-ai-product-description_settings',
+			'codetrappers-ai-product-description_settings',
 			array(
 				'type'              => 'array',
 				'sanitize_callback' => array( $this, 'sanitize_settings' ),
@@ -77,7 +77,7 @@ class CoetrappersAiProductDescriptionPlugin {
 
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
 
-		if ( ! $screen || 'settings_page_coetrappers-ai-product-description' === $screen->id ) {
+		if ( ! $screen || 'settings_page_codetrappers-ai-product-description' === $screen->id ) {
 			return;
 		}
 
@@ -89,17 +89,17 @@ class CoetrappersAiProductDescriptionPlugin {
 
 		printf(
 			'<div class="notice notice-info"><p>%s</p></div>',
-			esc_html__( 'Coetrappers AI Product Description starter is active. Extend the bootstrap logic in includes/class-coetrappers-ai-product-description.php.', 'coetrappers-ai-product-description' )
+			esc_html__( 'Codetrappers AI Product Description starter is active. Extend the bootstrap logic in includes/class-codetrappers-ai-product-description.php.', 'codetrappers-ai-product-description' )
 		);
 	}
 
     public function register_ai_page() {
         add_submenu_page(
             'options-general.php',
-            __( 'Coetrappers AI Product Description', 'coetrappers-ai-product-description' ),
-            __( 'Coetrappers AI Product Description', 'coetrappers-ai-product-description' ),
+            __( 'Codetrappers AI Product Description', 'codetrappers-ai-product-description' ),
+            __( 'Codetrappers AI Product Description', 'codetrappers-ai-product-description' ),
             'manage_options',
-            'coetrappers-ai-product-description',
+            'codetrappers-ai-product-description',
             array( $this, 'render_ai_page' )
         );
     }
@@ -109,19 +109,19 @@ class CoetrappersAiProductDescriptionPlugin {
             return;
         }
 
-        $output = get_transient( 'coetrappers-ai-product-description_last_output' );
+        $output = get_transient( 'codetrappers-ai-product-description_last_output' );
         ?>
         <div class="wrap">
-            <h1><?php echo esc_html__( 'Coetrappers AI Product Description', 'coetrappers-ai-product-description' ); ?></h1>
-            <p><?php echo esc_html__( 'This starter page wires WordPress admin UI to a replaceable AI provider.', 'coetrappers-ai-product-description' ); ?></p>
+            <h1><?php echo esc_html__( 'Codetrappers AI Product Description', 'codetrappers-ai-product-description' ); ?></h1>
+            <p><?php echo esc_html__( 'This starter page wires WordPress admin UI to a replaceable AI provider.', 'codetrappers-ai-product-description' ); ?></p>
             <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-                <?php wp_nonce_field( 'coetrappers-ai-product-description_generate' ); ?>
-                <input type="hidden" name="action" value="coetrappers_ai_product_description_generate" />
-                <textarea name="prompt" class="large-text code" rows="8" placeholder="<?php echo esc_attr__( 'Enter a prompt or source content.', 'coetrappers-ai-product-description' ); ?>"></textarea>
-                <p><button type="submit" class="button button-primary"><?php echo esc_html__( 'Generate', 'coetrappers-ai-product-description' ); ?></button></p>
+                <?php wp_nonce_field( 'codetrappers-ai-product-description_generate' ); ?>
+                <input type="hidden" name="action" value="codetrappers_ai_product_description_generate" />
+                <textarea name="prompt" class="large-text code" rows="8" placeholder="<?php echo esc_attr__( 'Enter a prompt or source content.', 'codetrappers-ai-product-description' ); ?>"></textarea>
+                <p><button type="submit" class="button button-primary"><?php echo esc_html__( 'Generate', 'codetrappers-ai-product-description' ); ?></button></p>
             </form>
             <?php if ( ! empty( $output ) ) : ?>
-                <h2><?php echo esc_html__( 'Latest Output', 'coetrappers-ai-product-description' ); ?></h2>
+                <h2><?php echo esc_html__( 'Latest Output', 'codetrappers-ai-product-description' ); ?></h2>
                 <pre style="white-space: pre-wrap;"><?php echo esc_html( $output ); ?></pre>
             <?php endif; ?>
         </div>
@@ -130,17 +130,17 @@ class CoetrappersAiProductDescriptionPlugin {
 
     public function handle_generation() {
         if ( ! current_user_can( 'manage_options' ) ) {
-            wp_die( esc_html__( 'You are not allowed to perform this action.', 'coetrappers-ai-product-description' ) );
+            wp_die( esc_html__( 'You are not allowed to perform this action.', 'codetrappers-ai-product-description' ) );
         }
 
-        check_admin_referer( 'coetrappers-ai-product-description_generate' );
+        check_admin_referer( 'codetrappers-ai-product-description_generate' );
 
         $prompt = isset( $_POST['prompt'] ) ? sanitize_textarea_field( wp_unslash( $_POST['prompt'] ) ) : '';
         $result = $this->generate_placeholder_response( $prompt );
 
-        set_transient( 'coetrappers-ai-product-description_last_output', $result, HOUR_IN_SECONDS );
+        set_transient( 'codetrappers-ai-product-description_last_output', $result, HOUR_IN_SECONDS );
 
-        wp_safe_redirect( admin_url( 'options-general.php?page=coetrappers-ai-product-description' ) );
+        wp_safe_redirect( admin_url( 'options-general.php?page=codetrappers-ai-product-description' ) );
         exit;
     }
 
@@ -148,11 +148,11 @@ class CoetrappersAiProductDescriptionPlugin {
         $trimmed_prompt = trim( (string) $prompt );
 
         if ( '' === $trimmed_prompt ) {
-            return __( 'No prompt was provided. Replace this placeholder with an actual AI provider call.', 'coetrappers-ai-product-description' );
+            return __( 'No prompt was provided. Replace this placeholder with an actual AI provider call.', 'codetrappers-ai-product-description' );
         }
 
         return sprintf(
-            __( 'Placeholder response for: %s', 'coetrappers-ai-product-description' ),
+            __( 'Placeholder response for: %s', 'codetrappers-ai-product-description' ),
             $trimmed_prompt
         );
     }

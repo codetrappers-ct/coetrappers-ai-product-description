@@ -1,12 +1,12 @@
-# Coetrappers AI Product Description
+# Codetrappers AI Product Description
 
-`coetrappers-ai-product-description` is a ai-enabled wordpress plugin for the Coetrappers project set.
+`codetrappers-ai-product-description` is a ai-enabled wordpress plugin for the Codetrappers project set.
 Starter AI plugin for generating WooCommerce product copy.
 The codebase is scaffolded to be a clean starting point, not a complete production feature.
 
 ## Project Summary
 
-- Slug: `coetrappers-ai-product-description`
+- Slug: `codetrappers-ai-product-description`
 - Type: AI-enabled WordPress plugin
 - Focus: ai, woocommerce, copywriting
 
@@ -32,8 +32,8 @@ The codebase is scaffolded to be a clean starting point, not a complete producti
 
 ## How To Extend It
 
-- Activate `coetrappers-ai-product-description` from the Plugins screen.
-- Use `coetrappers-ai-product-description.php` as the primary bootstrap file for extension work.
+- Activate `codetrappers-ai-product-description` from the Plugins screen.
+- Use `codetrappers-ai-product-description.php` as the primary bootstrap file for extension work.
 - Keep feature logic inside dedicated classes rather than expanding the root file.
 
 ## Development Notes
